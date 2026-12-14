@@ -37,7 +37,7 @@ pub fn complete_agent_movement(agent_id: Uuid, session_id: Uuid, circuit_code: u
 
 /// Agent state for `AgentUpdate`. Only the flags a bot needs are named;
 /// the raw byte is always available.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct AgentUpdate {
     /// Body rotation quaternion (x, y, z); w is derived by the simulator.
     pub body_rotation: [f32; 3],
