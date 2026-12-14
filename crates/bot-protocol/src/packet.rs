@@ -209,10 +209,7 @@ mod tests {
             (MessageId::High(4), vec![4]),
             (MessageId::Medium(2), vec![0xFF, 2]),
             (MessageId::Low(249), vec![0xFF, 0xFF, 0, 249]),
-            (
-                MessageId::Fixed(0xFFFF_FFFB),
-                vec![0xFF, 0xFF, 0xFF, 0xFB],
-            ),
+            (MessageId::Fixed(0xFFFF_FFFB), vec![0xFF, 0xFF, 0xFF, 0xFB]),
         ];
         for (id, wire) in cases {
             let mut out = Vec::new();

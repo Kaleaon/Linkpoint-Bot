@@ -111,7 +111,11 @@ impl LoginRequest {
         out.push_str("<params><param><value><struct>");
         member(&mut out, "first", &self.first);
         member(&mut out, "last", &self.last);
-        member(&mut out, "passwd", &password_field(&self.password, login_uri));
+        member(
+            &mut out,
+            "passwd",
+            &password_field(&self.password, login_uri),
+        );
         member(&mut out, "start", &self.start);
         member(&mut out, "channel", &self.channel);
         member(&mut out, "version", &self.version);
@@ -275,10 +279,7 @@ fn struct_members(xml: &str) -> Vec<(String, String)> {
 }
 
 fn scalar_value(block: &str) -> Option<String> {
-    let inner = block
-        .trim()
-        .strip_prefix("<value>")?
-        .trim();
+    let inner = block.trim().strip_prefix("<value>")?.trim();
     for tag in ["string", "i4", "int", "boolean", "double"] {
         let open = format!("<{tag}>");
         let close = format!("</{tag}>");
@@ -328,7 +329,10 @@ mod tests {
             format!("$1${}", md5_hex(long.as_bytes()))
         );
         // Short passwords hash identically on both.
-        assert_eq!(password_field("hunter2", LINDEN), password_field("hunter2", OPENSIM));
+        assert_eq!(
+            password_field("hunter2", LINDEN),
+            password_field("hunter2", OPENSIM)
+        );
     }
 
     #[test]
