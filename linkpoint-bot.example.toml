@@ -1,0 +1,34 @@
+# Linkpoint-Bot example configuration.
+# Copy to linkpoint-bot.toml and replace the placeholders.
+# NEVER put a password or password hash in this file: secrets come from
+# the environment or the OS keyring on the host.
+
+[grid]
+# Second Life: https://login.agni.lindenlab.com/cgi-bin/login.cgi
+# Local OpenSim test grid: http://127.0.0.1:9000/
+login_uri = "http://127.0.0.1:9000/"
+start = "last"
+
+[account]
+# Dedicated scripted-agent alt only -- never a main avatar.
+first_name = "PLACEHOLDER_FIRST"
+last_name = "Resident"
+# Name of the environment variable holding the bot password.
+password_env = "LINKPOINT_BOT_PASSWORD"
+
+[group]
+# Second Life group the bot is tied to (must exist in-world; the bot
+# account should be a member). The shared secret itself comes from the
+# environment variable named here, not from this file.
+name = "PLACEHOLDER_GROUP"
+secret_env = "LINKPOINT_BOT_GROUP_SECRET"
+# Permission scopes granted to this group.
+permissions = ["notifications", "talk"]
+
+[control_api]
+# Localhost only by default. Token comes from the environment.
+bind = "127.0.0.1:18810"
+token_env = "LINKPOINT_BOT_API_TOKEN"
+
+[logging]
+audit_log = "linkpoint-bot-audit.log"

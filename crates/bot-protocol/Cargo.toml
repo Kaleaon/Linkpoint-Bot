@@ -1,0 +1,9 @@
+[package]
+name = "bot-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Clean-room Second Life / OpenSim protocol primitives for Linkpoint-Bot"
+
+[dependencies]

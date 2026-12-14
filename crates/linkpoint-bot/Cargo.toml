@@ -1,0 +1,14 @@
+[package]
+name = "linkpoint-bot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Linkpoint-Bot: a clean-room Rust scripted-agent bot for Second Life / OpenSim"
+
+[[bin]]
+name = "linkpoint-bot"
+path = "src/main.rs"
+
+[dependencies]
+bot-protocol = { path = "../bot-protocol" }
